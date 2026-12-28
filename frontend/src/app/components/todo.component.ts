@@ -1,0 +1,49 @@
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { ApiService } from '../services/api.service';
+
+@Component({
+  selector: 'app-todo',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  template: `
+    <div class="todo-container">
+      <h2>Mis Tareas</h2>
+      <div class="add-task">
+        <input [(ngModel)]="newTaskTitle" placeholder="Nueva tarea...">
+        <button (click)="addTask()">Añadir</button>
+      </div>
+      <ul>
+        <li *ngFor="let task of tasks">
+          {{ task.title }}
+          <button (click)="deleteTask(task.id)">Eliminar</button>
+        </li>
+      </ul>
+    </div>
+  `
+})
+export class TodoComponent {
+  tasks: any[] = [];
+  newTaskTitle = '';
+
+  constructor(private api: ApiService) {
+    this.loadTasks();
+  }
+
+  loadTasks() {
+    this.api.getTasks().subscribe(data => this.tasks = data);
+  }
+
+  addTask() {
+    if (!this.newTaskTitle) return;
+    this.api.createTask({ title: this.newTaskTitle }).subscribe(() => {
+      this.newTaskTitle = '';
+      this.loadTasks();
+    });
+  }
+
+  deleteTask(id: number) {
+    this.api.deleteTask(id).subscribe(() => this.loadTasks());
+  }
+}
