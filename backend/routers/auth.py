@@ -1,5 +1,4 @@
 from fastapi import APIRouter, Depends, HTTPException, status
-from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
 import schemas
 from services.auth_service import (
@@ -14,9 +13,9 @@ from datetime import timedelta
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 @router.post("/login", response_model=schemas.Token)
-def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
+def login(login_data: schemas.LoginRequest, db: Session = Depends(get_db)):
     service = AuthService(db)
-    user = service.authenticate(form_data.username, form_data.password)
+    user = service.authenticate(login_data.username, login_data.password)
     if not user:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
