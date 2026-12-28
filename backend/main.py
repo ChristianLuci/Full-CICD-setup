@@ -29,8 +29,6 @@ app.include_router(tasks.router)
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="auth/login")
 
 def custom_openapi():
-    if app.openapi_schema:
-        return app.openapi_schema
     openapi_schema = get_openapi(
         title=app.title,
         version=app.version,
@@ -45,13 +43,11 @@ def custom_openapi():
             "description": "Ingresa el token JWT obtenido en /auth/login",
         }
     }
-    # Aplicar seguridad a todos los endpoints excepto auth públicos
     for path, methods in openapi_schema.get("paths", {}).items():
         if not path.startswith("/auth"):
             for method in methods.values():
                 method.setdefault("security", [{"BearerAuth": []}])
-    app.openapi_schema = openapi_schema
-    return app.openapi_schema
+    return openapi_schema
 
 app.openapi = custom_openapi
 
