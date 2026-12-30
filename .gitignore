@@ -69,3 +69,5 @@ artifacts/
 zap_report*.html
 zap_report*.json
 zap_report*.xml
+
+tools.txt

@@ -21,10 +21,7 @@ export class ApiService {
 
   /* --- Auth --- */
   login(username: string, password: string): Observable<any> {
-    const formData = new FormData();
-    formData.append('username', username);
-    formData.append('password', password);
-    return this.http.post(`${API_URL}/auth/login`, formData);
+    return this.http.post(`${API_URL}/auth/login`, { username, password });
   }
 
   register(username: string, password: string): Observable<any> {

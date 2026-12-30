@@ -1,7 +1,7 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel
 from typing import Optional
 
-# --- Tareas ---
+# --- Tasks ---
 class TaskBase(BaseModel):
     title: str
     description: Optional[str] = None
@@ -16,7 +16,7 @@ class Task(TaskBase):
     class Config:
         from_attributes = True
 
-# --- Usuarios ---
+# --- Users ---
 class UserBase(BaseModel):
     username: str
 

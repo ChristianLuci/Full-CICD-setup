@@ -10,12 +10,12 @@ import { ApiService } from '../services/api.service';
   imports: [CommonModule, FormsModule],
   template: `
     <div class="auth-form">
-      <h2>Resetear contraseña</h2>
-      <input [(ngModel)]="username" placeholder="Usuario">
-      <input [(ngModel)]="newPassword" type="password" placeholder="Nueva contraseña">
-      <button (click)="reset()">Resetear</button>
+      <h2>Reset password</h2>
+      <input [(ngModel)]="username" placeholder="Username">
+      <input [(ngModel)]="newPassword" type="password" placeholder="New password">
+      <button (click)="reset()">Reset</button>
       <p style="margin-top:10px; font-size:0.9rem; color:#666;">
-        <span (click)="goToLogin()" style="color:#007bff; cursor:pointer;">Volver al login</span>
+        <span (click)="goToLogin()" style="color:#007bff; cursor:pointer;">Back to sign in</span>
       </p>
       <p *ngIf="error" style="color:#dc3545; font-size:0.9rem;">{{ error }}</p>
       <p *ngIf="success" style="color:#28a745; font-size:0.9rem;">{{ success }}</p>
@@ -33,10 +33,10 @@ export class PasswordResetComponent {
   reset() {
     this.api.resetPassword(this.username, this.newPassword).subscribe({
       next: () => {
-        this.success = 'Contraseña actualizada correctamente.';
+        this.success = 'Password updated successfully.';
         this.error = '';
       },
-      error: () => this.error = 'No se pudo resetear la contraseña'
+      error: () => this.error = 'Could not reset the password'
     });
   }
 

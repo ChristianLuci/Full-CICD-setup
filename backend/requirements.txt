@@ -3,5 +3,6 @@ uvicorn==0.34.0
 sqlalchemy==2.0.36
 pydantic
 python-jose[cryptography]==3.3.0
-passlib[bcrypt]==1.7.4
-python-multipart==0.0.20
+passlib==1.7.4
+# passlib 1.7.4 breaks with bcrypt>=5 (ValueError on hash)
+bcrypt==4.3.0

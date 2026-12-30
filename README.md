@@ -1,29 +1,36 @@
 # Full-CICD-setup
 
-Repositorio central para desarrollar y documentar los proyectos técnicos y laboratorios de DevSecOps definidos en mi plan de especialización.
+Central repository to build and document the technical projects and DevSecOps labs defined in my specialization plan.
 
-## Proyectos planificados
+## Current content
 
-1. **Pipeline CI/CD con *quality gates* sin ruido**
-   - Integración de OSV-Scanner, análisis estático (SAST), OWASP ZAP (baseline en staging) y detección de secretos (Gitleaks / TruffleHog).
-   - Definición de umbrales (qué bloquea vs. qué avisa), tiempos de ejecución y gestión de falsos positivos.
+- [`backend/`](backend/README.md): Todo List API (FastAPI, SQLite, JWT).
+- [`frontend/`](frontend/README.md): Todo List web app (Angular 19).
 
-2. **Gestión de SBOM y *triage* automatizado**
-   - Generación de SBOM (CycloneDX / SPDX) en cada build.
-   - Cruce con avisos de vulnerabilidades (OSV / OpenCVE) y flujo de priorización por severidad, explotabilidad y disponibilidad de *fix*.
+The app is a deliberately simple target for the security tooling below. It has **known authentication weaknesses**, listed in the [backend README](backend/README.md#known-security-weaknesses). Do not deploy it outside a lab.
 
-3. **Landing zone mínima endurecida en Cloud (IaC)**
-   - Infraestructura como código (Terraform / Bicep) con red segmentada, gestión de secretos (Key Vault / Secrets Manager), RBAC/IAM de mínimos privilegios y diagnósticos centralizados.
-   - Validación automática de IaC con Checkov / Trivy en CI.
+## Planned projects
 
-4. **Seguridad de contenedores y *Supply Chain***
-   - Imágenes mínimas (*multi-stage* / *distroless*) con usuario no-root.
-   - Escaneo de capas (Trivy), linting de Dockerfiles (Hadolint) y firma de imágenes (Cosign).
+1. **CI/CD pipeline with noise-free quality gates**
+   - OSV-Scanner, static analysis (SAST), OWASP ZAP (baseline on staging) and secret detection (Gitleaks / TruffleHog).
+   - Thresholds (what blocks vs. what warns), run times and false-positive handling.
 
-5. **Laboratorio con aplicación vulnerable**
-   - Entorno aislado (OWASP Juice Shop / DVWA) para demostrar detección automática en pipeline y verificación de parches.
+2. **SBOM management and automated triage**
+   - SBOM generation (CycloneDX / SPDX) on every build.
+   - Matching against vulnerability advisories (OSV / OpenCVE) and prioritization by severity, exploitability and fix availability.
+
+3. **Minimal hardened cloud landing zone (IaC)**
+   - Infrastructure as code (Terraform / Bicep) with segmented networking, secret management (Key Vault / Secrets Manager), least-privilege RBAC/IAM and centralized diagnostics.
+   - Automatic IaC validation with Checkov / Trivy in CI.
+
+4. **Container and supply chain security**
+   - Minimal images (multi-stage / distroless) running as non-root.
+   - Layer scanning (Trivy), Dockerfile linting (Hadolint) and image signing (Cosign).
+
+5. **Vulnerable application lab**
+   - Isolated environment (OWASP Juice Shop / DVWA) to show automatic detection in the pipeline and patch verification.
 
 ## Extras
-- Plantillas reutilizables de GitHub Actions para DevSecOps.
-- Scripts de automatización (Python/Bash) para resumir reportes JSON/SARIF en Pull Requests.
-- Configuración de actualización automática de dependencias (Dependabot / Renovate).
+- Reusable GitHub Actions templates for DevSecOps.
+- Automation scripts (Python/Bash) to summarize JSON/SARIF reports in pull requests.
+- Automatic dependency updates (Dependabot / Renovate).

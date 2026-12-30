@@ -1,23 +1,33 @@
 # Frontend: Todo List (Angular)
 
-Aplicación frontend simple en Angular para interactuar con la API de tareas. Diseñada para demostrar escaneos de dependencias (SCA) y seguridad en el lado del cliente.
+Simple Angular 19 app that talks to the task API. Built to demonstrate dependency scanning (SCA) and client-side security checks.
 
-## Requisitos
-- Node.js (v18+)
-- Angular CLI
+## Requirements
+- Node.js 18.19+, 20.11+ or 22 LTS (Angular CLI 19 warns on newer, unsupported versions such as Node 26)
+- The [backend](../backend/README.md) running on `http://localhost:8000` (hardcoded in `src/app/services/api.service.ts`)
 
-## Instalación
+## Install
 ```bash
 npm install
 ```
 
-## Ejecución
+## Run
 ```bash
 npm start
 ```
-La aplicación estará disponible en `http://localhost:4200`.
+The app is served at `http://localhost:4200`.
 
-## Características
-- Login con JWT.
-- Listado de tareas (CRUD).
-- Interceptores para manejo de tokens.
+## Build
+```bash
+npm run build
+```
+Output goes to `dist/todo-frontend`.
+
+## Features
+- Sign up, sign in (JWT) and password reset.
+- Task list: list, add and delete.
+- The JWT is kept in `localStorage` and sent as `Authorization: Bearer <token>` by `ApiService` (no HTTP interceptor).
+
+## Limitations
+- No unit tests or lint setup yet: `npm test` and `npm run lint` are not configured.
+- See [Known security weaknesses](../backend/README.md#known-security-weaknesses) for the auth issues shared with the backend.

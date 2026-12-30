@@ -10,19 +10,19 @@ import { ApiService } from '../services/api.service';
   imports: [CommonModule, FormsModule],
   template: `
     <div class="todo-container">
-      <h2>Mis Tareas</h2>
+      <h2>My Tasks</h2>
       <div class="user-info">
-        <span>Usuario: {{ username }}</span>
-        <button (click)="logout()" class="btn-logout">Cerrar sesión</button>
+        <span>User: {{ username }}</span>
+        <button (click)="logout()" class="btn-logout">Sign out</button>
       </div>
       <div class="add-task">
-        <input [(ngModel)]="newTaskTitle" placeholder="Nueva tarea...">
-        <button (click)="addTask()">Añadir</button>
+        <input [(ngModel)]="newTaskTitle" placeholder="New task...">
+        <button (click)="addTask()">Add</button>
       </div>
       <ul>
         <li *ngFor="let task of tasks">
           {{ task.title }}
-          <button (click)="deleteTask(task.id)">Eliminar</button>
+          <button (click)="deleteTask(task.id)">Delete</button>
         </li>
       </ul>
       <p *ngIf="error" style="color:#dc3545; font-size:0.9rem;">{{ error }}</p>

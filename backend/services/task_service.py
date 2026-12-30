@@ -16,6 +16,6 @@ class TaskService:
         if not self.repo.delete(task_id):
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
-                detail="Tarea no encontrada",
+                detail="Task not found",
             )
         return None

@@ -2,24 +2,25 @@ from jose import JWTError, jwt
 from passlib.context import CryptContext
 from datetime import datetime, timedelta, timezone
 from fastapi import HTTPException, status, Depends
-from fastapi.security import OAuth2PasswordBearer
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
 import models
 from crud.user import UserRepository
 from database import SessionLocal
 import schemas
 
-# --- Configuración ---
+# --- Configuration ---
 SECRET_KEY = "super-secret-key-for-devsecops-demo"
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="auth/login")
+# auto_error=False: return 401 when the header is missing (HTTPBearer would return 403)
+bearer_scheme = HTTPBearer(auto_error=False, bearerFormat="JWT", description="JWT obtained from /auth/login")
 
-# --- Utilidades de contraseña ---
+# --- Password utilities ---
 def hash_password(password: str) -> str:
-    """Hashea la contraseña con bcrypt (incluye salt automático)."""
+    """Hash the password with bcrypt (salt included automatically)."""
     return pwd_context.hash(password)
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
@@ -32,7 +33,7 @@ def create_access_token(data: dict, expires_delta: timedelta = None) -> str:
     to_encode.update({"exp": expire})
     return jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
 
-# --- Dependencia de DB ---
+# --- DB dependency ---
 def get_db():
     db = SessionLocal()
     try:
@@ -40,7 +41,7 @@ def get_db():
     finally:
         db.close()
 
-# --- Servicio de Autenticación ---
+# --- Authentication service ---
 class AuthService:
     def __init__(self, db: Session):
         self.repo = UserRepository(db)
@@ -55,7 +56,7 @@ class AuthService:
         if self.repo.get_by_username(username):
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail="El usuario ya existe",
+                detail="User already exists",
             )
         hashed = hash_password(password)
         return self.repo.create(
@@ -68,23 +69,25 @@ class AuthService:
         if not user:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
-                detail="Usuario no encontrado",
+                detail="User not found",
             )
         hashed = hash_password(new_password)
         return self.repo.update_password(user, hashed)
 
-# --- Dependencia de usuario actual ---
+# --- Current user dependency ---
 def get_current_user(
-    token: str = Depends(oauth2_scheme),
+    credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
     db: Session = Depends(get_db),
 ) -> models.User:
     credentials_exception = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
-        detail="Credenciales inválidas",
+        detail="Invalid credentials",
         headers={"WWW-Authenticate": "Bearer"},
     )
+    if credentials is None:
+        raise credentials_exception
     try:
-        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+        payload = jwt.decode(credentials.credentials, SECRET_KEY, algorithms=[ALGORITHM])
         username: str = payload.get("sub")
         if username is None:
             raise credentials_exception

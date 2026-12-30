@@ -37,7 +37,6 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "message": "Any description of the budget",
                   "maximumWarning": "500kb",
                   "maximumError": "1mb"
                 },
@@ -90,5 +89,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": false
   }
 }

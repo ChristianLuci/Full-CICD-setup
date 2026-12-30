@@ -10,12 +10,12 @@ import { ApiService } from '../services/api.service';
   imports: [CommonModule, FormsModule],
   template: `
     <div class="auth-form">
-      <h2>Iniciar sesión</h2>
-      <input [(ngModel)]="username" placeholder="Usuario">
-      <input [(ngModel)]="password" type="password" placeholder="Contraseña">
-      <button (click)="login()">Entrar</button>
+      <h2>Sign in</h2>
+      <input [(ngModel)]="username" placeholder="Username">
+      <input [(ngModel)]="password" type="password" placeholder="Password">
+      <button (click)="login()">Sign in</button>
       <p style="margin-top:10px; font-size:0.9rem; color:#666;">
-        ¿No tienes cuenta? <span (click)="goToRegister()" style="color:#007bff; cursor:pointer;">Regístrate</span>
+        Don't have an account? <span (click)="goToRegister()" style="color:#007bff; cursor:pointer;">Sign up</span>
       </p>
       <p *ngIf="error" style="color:#dc3545; font-size:0.9rem;">{{ error }}</p>
     </div>
@@ -34,7 +34,7 @@ export class LoginComponent {
         localStorage.setItem('token', res.access_token);
         this.router.navigate(['/todos']);
       },
-      error: () => this.error = 'Usuario o contraseña incorrectos'
+      error: () => this.error = 'Incorrect username or password'
     });
   }
 
