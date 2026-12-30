@@ -11,22 +11,21 @@ jobs:
     steps:
       - name: Create pr if it doesn't exist
         env:
-          env:
-            GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-            REPO: ${{ github.repository }}
-            BRANCH_NAME: ${{ github.ref_name }}
-            PR_ACTOR: ${{ github.actor }}
-          run: |
-            existing=$(gh pr list --repo "$REPO" --head "$BRANCH_NAME" --base main --state all --json number --jq 'length')
-            if [ "$existing" -eq 0 ]; then
-              gh pr create \
-                --repo "$REPO" \
-                --base main \
-                --head "$BRANCH_NAME" \
-                --title "$BRANCH_NAME -> main" \
-                --body "PR created automatically for \`$BRANCH_NAME\`." \
-                --assignee "$PR_ACTOR" \
-                --draft
-            else
-              echo "There is already a PR for $BRANCH_NAME"
-            fi
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          BRANCH_NAME: ${{ github.ref_name }}
+          PR_ACTOR: ${{ github.actor }}
+        run: |
+          existing=$(gh pr list --repo "$REPO" --head "$BRANCH_NAME" --base main --state all --json number --jq 'length')
+          if [ "$existing" -eq 0 ]; then
+            gh pr create \
+              --repo "$REPO" \
+              --base main \
+              --head "$BRANCH_NAME" \
+              --title "$BRANCH_NAME -> main" \
+              --body "PR created automatically for \`$BRANCH_NAME\`." \
+              --assignee "$PR_ACTOR" \
+              --draft
+          else
+            echo "There is already a PR for $BRANCH_NAME"
+          fi
