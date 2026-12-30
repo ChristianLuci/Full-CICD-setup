@@ -4,7 +4,9 @@ Simple Angular 19 app that talks to the task API. Built to demonstrate dependenc
 
 ## Requirements
 - Node.js 18.19+, 20.11+ or 22 LTS (Angular CLI 19 warns on newer, unsupported versions such as Node 26)
-- The [backend](../backend/README.md) running on `http://localhost:8000` (hardcoded in `src/app/services/api.service.ts`)
+- The [backend](../backend/README.md) running on `http://localhost:8000`
+
+The app calls the API at the relative path `/api`. With `npm start`, `proxy.conf.json` forwards `/api` to `http://localhost:8000`. In Docker, nginx forwards it to the backend container (see [Run with Docker](../README.md#run-with-docker)).
 
 ## Install
 ```bash

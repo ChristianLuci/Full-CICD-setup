@@ -46,6 +46,8 @@ pip install -r requirements.txt
 python -m uvicorn main:app --reload --port 8000
 ```
 
+To run it in Docker together with the frontend, see [Run with Docker](../README.md#run-with-docker). The API is then available directly on `http://localhost:8000` (Swagger at `/docs`) and through the frontend under `http://localhost:8080/api`.
+
 ## Test account
 There is no seeded user. Create one with `POST /auth/register` (or the Sign up page in the frontend).
 

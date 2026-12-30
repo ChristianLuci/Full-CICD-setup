@@ -2,7 +2,8 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
-const API_URL = 'http://localhost:8000';
+// Same origin: nginx (Docker) or the ng serve proxy forwards /api to the backend
+const API_URL = '/api';
 
 @Injectable({
   providedIn: 'root'
