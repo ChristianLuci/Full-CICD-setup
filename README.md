@@ -2,7 +2,7 @@
 
 Central repository to build and document the technical projects and DevSecOps labs defined in my specialization plan.
 
-## Current content test
+## Current content test 2
 
 - [`backend/`](backend/README.md): Todo List API (FastAPI, SQLite, JWT).
 - [`frontend/`](frontend/README.md): Todo List web app (Angular 19).
