@@ -17,6 +17,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup ruff
+        run: |
+          python -m venv venv
+          source venv/bin/activate
+          pip install ruff
+
       - name: Ruff check
         run: |
           ruff check backend --output-format json > ruff-check-report.json
