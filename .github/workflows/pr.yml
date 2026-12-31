@@ -1,0 +1,28 @@
+name: PR analysis
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, ready_for_review]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: write
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  python-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Ruff check
+        run: |
+          ruff check backend --output-format json > ruff-check-report.json
+          cat ruff-check-report.json
+
+      - name: Ruff format
+        uses: astral-sh/ruff-action@v3
+        with:
+          args: "format"

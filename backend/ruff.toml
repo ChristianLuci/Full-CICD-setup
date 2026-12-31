@@ -1,0 +1,72 @@
+# Ruff configuration for the backend (Python 3.14 + FastAPI + SQLAlchemy)
+# Environment reference: backend/Dockerfile (python:3.14-slim) and .github/workflows/pr.yml
+
+target-version = "py314"
+line-length = 110
+indent-width = 4
+
+extend-exclude = [
+    "__pycache__",
+    "venv",
+    ".venv",
+    "*.db",
+]
+
+[format]
+# The project uses double quotes consistently across all modules
+quote-style = "double"
+# 4-space indentation (PEP 8)
+indent-style = "space"
+# Respect existing trailing commas in multiline calls/signatures (routers, main.py, services)
+skip-magic-trailing-comma = false
+# Normalize line endings to LF for consistency between Windows and CI (ubuntu-latest / Docker)
+line-ending = "lf"
+# Format code blocks inside docstrings
+docstring-code-format = true
+
+[lint]
+# Rules for quality, style, modernization (Python 3.14) and basic security (S, as per tools.txt)
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # Pyflakes
+    "I",   # isort (import sorting)
+    "N",   # pep8-naming
+    "UP",  # pyupgrade (modern Python 3.14 syntax)
+    "B",   # flake8-bugbear
+    "S",   # flake8-bandit (basic security / DevSecOps lab)
+    "C4",  # flake8-comprehensions
+    "SIM", # flake8-simplify
+    "ARG", # flake8-unused-arguments
+    "RUF", # Ruff-specific rules
+]
+
+ignore = []
+
+fixable = ["ALL"]
+unfixable = []
+
+[lint.isort]
+known-first-party = ["crud", "database", "models", "routers", "schemas", "services"]
+section-order = ["future", "standard-library", "third-party", "first-party", "local-folder"]
+
+[lint.flake8-bugbear]
+# Avoid B008 false positives with FastAPI dependencies in default values
+extend-immutable-calls = [
+    "fastapi.Depends",
+    "fastapi.Query",
+    "fastapi.Path",
+    "fastapi.Body",
+    "fastapi.Header",
+    "fastapi.Cookie",
+    "fastapi.Security",
+]
+
+[lint.pylint]
+allow-dunder-method-names = ["__tablename__", "__table_args__"]
+
+[lint.per-file-ignores]
+# In FastAPI routers it is common to declare auth dependencies (e.g. current_user = Depends(...))
+"routers/*.py" = ["ARG001"]
+# Allow assert in future tests if they are added
+"tests/**/*.py" = ["S101"]
