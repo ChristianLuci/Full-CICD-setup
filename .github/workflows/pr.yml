@@ -23,7 +23,6 @@ jobs:
       - name: Ruff check
         run: |
           ruff check backend --output-format json > ruff-check-report.json
-          cat ruff-check-report.json
 
       - name: Publish ruff check
         if: always()
