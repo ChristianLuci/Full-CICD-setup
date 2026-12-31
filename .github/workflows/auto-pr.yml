@@ -2,7 +2,6 @@ name: Auto create PR
 on:
   push:
     branches-ignore: main
-  workflow_dispatch:
 permissions:
   contents: read
   pull-requests: write
@@ -13,12 +12,14 @@ jobs:
       - name: Create pr if it doesn't exist
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
           BRANCH_NAME: ${{ github.ref_name }}
           PR_ACTOR: ${{ github.actor }}
         run: |
-          existing=$(gh pr list --head "$BRANCH_NAME" --base main --state all --json number --jq 'length')
+          existing=$(gh pr list --repo "$REPO" --head "$BRANCH_NAME" --base main --state all --json number --jq 'length')
           if [ "$existing" -eq 0 ]; then
             gh pr create \
+              --repo "$REPO" \
               --base main \
               --head "$BRANCH_NAME" \
               --title "$BRANCH_NAME -> main" \
