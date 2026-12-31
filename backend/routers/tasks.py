@@ -1,13 +1,14 @@
+
 from fastapi import APIRouter, Depends, status
-from typing import List
 from sqlalchemy.orm import Session
+
 import schemas
 from services.auth_service import get_current_user, get_db
 from services.task_service import TaskService
 
 router = APIRouter(prefix="/tasks", tags=["tasks"])
 
-@router.get("", response_model=List[schemas.Task])
+@router.get("", response_model=list[schemas.Task])
 def list_tasks(
     skip: int = 0,
     limit: int = 100,

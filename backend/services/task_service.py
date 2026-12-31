@@ -1,6 +1,8 @@
 from fastapi import HTTPException, status
-from crud.task import TaskRepository
+
 import schemas
+from crud.task import TaskRepository
+
 
 class TaskService:
     def __init__(self, db):
