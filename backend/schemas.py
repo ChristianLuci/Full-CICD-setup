@@ -1,10 +1,11 @@
+
 from pydantic import BaseModel
-from typing import Optional
+
 
 # --- Tasks ---
 class TaskBase(BaseModel):
     title: str
-    description: Optional[str] = None
+    description: str | None = None
     completed: bool = False
 
 class TaskCreate(TaskBase):
@@ -39,7 +40,7 @@ class Token(BaseModel):
     token_type: str
 
 class TokenData(BaseModel):
-    username: Optional[str] = None
+    username: str | None = None
 
 class PasswordReset(BaseModel):
     username: str
