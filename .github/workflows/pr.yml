@@ -22,15 +22,7 @@ jobs:
 
       - name: Ruff check
         run: |
-          ruff check backend --output-format json > ruff-check-report.json
-
-      - name: Publish ruff check
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: ruff-report
-          path: ruff-check-report.json
-          retention-days: 7
+          ruff check backend --output-format github
 
       - name: Ruff format
         uses: astral-sh/ruff-action@v3
