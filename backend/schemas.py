@@ -1,13 +1,11 @@
 
-
-
 from pydantic import BaseModel
-from typing import Optional
+
 
 # --- Tasks ---
 class TaskBase(BaseModel):
     title: str
-    description: Optional = None
+    description: str | None = None
     completed: bool = False
 
 class TaskCreate(TaskBase):
